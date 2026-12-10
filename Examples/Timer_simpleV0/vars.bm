@@ -1,0 +1,31 @@
+﻿// === ALIAS DES ENTREES ===
+alias adr_BtnStart = "I0.0"
+alias adr_BtnStop  = "I0.1"
+
+// === ALIAS DES SORTIES ===
+alias adr_MotorTon = "Q0.0"
+alias adr_MotorTof = "Q0.1"
+alias adr_MotorTp  = "Q0.2"
+alias adr_Voyant   = "Q0.3"
+
+// === CONSTANTE INT (alias litteral) ===
+alias seuilDuree = 42
+
+// === ENTREES ===
+let btn_start : INPUT @ adr_BtnStart
+let btn_stop  : INPUT @ adr_BtnStop
+
+// === SORTIES ===
+let motor_ton : OUTPUT @ adr_MotorTon
+let motor_tof : OUTPUT @ adr_MotorTof
+let motor_tp  : OUTPUT @ adr_MotorTp
+let voyant    : OUTPUT @ adr_Voyant
+
+// === VARIABLES (mots memoire) ===
+let duree         : int @ "MW10"
+let consigneDuree : int @ "MW12"
+
+// === TEMPORISATIONS (le type fixe le mode) ===
+let timer_ton : TON @ "T0"
+let timer_tof : TOF @ "T1"
+let timer_tp  : TP  @ "T2"

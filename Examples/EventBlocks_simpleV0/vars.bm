@@ -1,0 +1,27 @@
+// === ALIAS DES ENTREES ===
+alias adr_BtnM1    = "I0.0"
+alias adr_StopM1   = "I0.1"
+alias adr_BtnM2    = "I0.2"
+alias adr_ThermM1  = "I0.3"
+alias adr_ThermM2  = "I0.4"
+alias adr_ModeAuto = "I0.5"
+
+// === ALIAS DES SORTIES ===
+alias adr_MotorM1 = "Q0.0"
+alias adr_MotorM2 = "Q0.1"
+alias adr_Alarme  = "Q0.2"
+alias adr_Voyant  = "Q0.3"
+
+// === ENTREES ===
+let btn_M1    : INPUT @ adr_BtnM1
+let stop_M1   : INPUT @ adr_StopM1
+let btn_M2    : INPUT @ adr_BtnM2
+let therm_M1  : INPUT @ adr_ThermM1
+let therm_M2  : INPUT @ adr_ThermM2
+let mode_auto : INPUT @ adr_ModeAuto
+
+// === SORTIES ===
+let motor_M1 : OUTPUT @ adr_MotorM1
+let motor_M2 : OUTPUT @ adr_MotorM2
+let alarme   : OUTPUT @ adr_Alarme
+let voyant   : OUTPUT @ adr_Voyant

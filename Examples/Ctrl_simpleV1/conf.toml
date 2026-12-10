@@ -1,0 +1,14 @@
+# Configuration bmau — exemple Ctrl_simpleV1.
+# Les résultats sont écrits dans Examples/Ctrl_simpleV1/out/.
+
+[target]
+targetName = "siemens_s7"
+targetModel = "S7-1500"
+
+[output]
+dir = "out"
+
+[options]
+verbose = false
+dev = false
+log = false

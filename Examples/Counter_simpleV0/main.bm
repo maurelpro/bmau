@@ -1,0 +1,22 @@
+﻿// Counter_simpleV0 - compteur UP/DOWN avec preset et remise a zero
+// Les actions compteur (++, --, =, =0) sont placees dans des blocs evenementiels.
+
+#include "vars.bm"
+
+func bm__main() {
+
+    /** === INCREMENTATION DU COMPTEUR ===*/
+    btn_piece ---> nbr_counter++;
+
+    /** === DECREMENTATION DU COMPTEUR ===*/
+    btn_retrait ---> nbr_counter--;
+
+    /** === PRESET DU COMPTEUR A 5 ===*/
+    btn_charge ---> nbr_counter = 5;
+
+    /** === REMISE A ZERO DU COMPTEUR ===*/
+    btn_raz ---> nbr_counter = 0;
+
+    /** === VOYANT: COMPTEUR NON NUL ===*/
+    nbr_counter ---> voyant;
+}

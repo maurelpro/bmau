@@ -1,0 +1,79 @@
+# bmau — fichiers exclus de la publication GitHub
+# Les fichiers présents localement ne sont pas supprimés par ce fichier.
+
+# Communication, sessions et artefacts liés aux agents IA
+.agent/
+.agents/
+.communication/
+.opencode/
+task_Agent.txt
+log_task_iA.txt
+procedure.md
+AGENTS.md
+*.session
+*.token
+*.secret
+.auth/
+auth.json
+
+# Backends : dépôts séparés, jamais versionnés dans bmau (installation locale uniquement)
+Backend/*/
+!Backend/README.md
+!Backend/res_Backend.json
+
+# Sorties générées et références golden
+build/
+dist/
+Examples/**/golden/
+Examples/**/output/
+Examples/**/out/
+tree_render.txt
+tree_render_flat.txt
+
+# Archives de distribution : publiées comme assets GitHub Release, pas commitées
+release/*/*
+!release/*/.gitkeep
+release/**/*.zip
+release/**/*.tar.gz
+release/**/*.sha256
+release/**/SHA256SUMS
+release/**/bmau
+release/**/bmau.exe
+release/**/examples/
+
+# Python et caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+
+# Éditeurs et systèmes
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+*.bak
+*.orig
+.env
+.env.*
+
+# Local logo drafts (not for GitHub)
+.logo_drafts/

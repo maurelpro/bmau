@@ -1,0 +1,59 @@
+﻿// Timer_simpleV0 - temporisations TON / TOF / TP (START_TIMER / RESET_TIMER)
+
+#include "vars.bm"
+
+func bm__main() {
+
+    /** === LANCEMENT TON ===*/
+    btn_start ---> START_TIMER timer_ton;
+    timer_ton.PT = T#5s;
+
+    /** === SORTIE Q TON ===*/
+    timer_ton.Q ---> {
+        motor_ton;
+    }
+
+    /** === LECTURE DIRECTE DU TON ===*/
+    timer_ton ---> {
+        voyant;
+    }
+
+    /** === LECTURE ET DU TON ===*/
+    duree = timer_ton.ET as INT_MS;
+
+    /** === CONSIGNE DUREE (ALIAS INT) ===*/
+    consigneDuree = seuilDuree;
+
+    /** === RESET TON ===*/
+    btn_stop ---> {
+        RESET_TIMER timer_ton;
+    }
+
+    /** === LANCEMENT TOF ===*/
+    btn_start ---> START_TIMER timer_tof;
+    timer_tof.PT = T#10s;
+
+    /** === SORTIE Q TOF ===*/
+    timer_tof.Q ---> {
+        motor_tof;
+    }
+
+    /** === RESET TOF ===*/
+    btn_stop ---> {
+        RESET_TIMER timer_tof;
+    }
+
+    /** === LANCEMENT TP ===*/
+    btn_start ---> START_TIMER timer_tp;
+    timer_tp.PT = T#500ms;
+
+    /** === SORTIE Q TP ===*/
+    timer_tp.Q ---> {
+        motor_tp;
+    }
+
+    /** === RESET TP ===*/
+    btn_stop ---> {
+        RESET_TIMER timer_tp;
+    }
+}

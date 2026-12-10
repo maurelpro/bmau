@@ -1,0 +1,19 @@
+﻿# Configuration bmau — exemple Timer_simpleV0 (TON / TOF / TP, START_TIMER / RESET_TIMER).
+# Les résultats sont écrits dans Examples/Timer_simpleV0/out/.
+
+[target]
+targetName = "siemens_s7"
+targetModel = "S7-1500"
+
+[output]
+dir = "out"
+
+[options]
+verbose = false
+dev = false
+log = false
+
+[ide]
+name = "STEP7"
+sdf = true
+table_file = "symbols.sdf"

@@ -1,0 +1,15 @@
+// === ALIAS DES ENTREES ===
+alias adr_Btn1 = "I0.0"
+alias adr_Btn2 = "I0.1"
+
+// === ALIAS DES SORTIES ===
+alias adr_L1 = "Q0.0"
+alias adr_L2 = "Q0.1"
+
+// === ENTREES ===
+let btn_1 : INPUT @ adr_Btn1
+let btn_2 : INPUT @ adr_Btn2
+
+// === SORTIES ===
+let L1 : OUTPUT @ adr_L1
+let L2 : OUTPUT @ adr_L2

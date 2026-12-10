@@ -1,0 +1,23 @@
+# Configuration bmau — backend par défaut de l'annuaire (installable séparément).
+# Sert aussi de configuration par défaut à `python -m src.bm_text`.
+
+[target]
+targetName = "siemens_s7"
+targetModel = "S7-1500"
+
+[output]
+dir = "build/out"
+
+[options]
+verbose = false
+# dev = true : prefixes techniques du logger (MAIN, TRANS_BACKEND, ...)
+# dev = false : console « BMAU » / nom du backend installé
+dev = false
+# log = false : console seule ; true = journal dans bmau.log ; "fichier.log" = journal dans ce fichier (en plus de la console)
+log = false
+
+[ide]
+# Logiciel de développement cible : format de table des symboles généré avec la sortie (interprété par le backend installé).
+name = "STEP7"
+sdf = true
+table_file = "symbols.sdf"

@@ -1,0 +1,56 @@
+
+// ==================================================
+// CONTROLE DE DEUX MOTEURS
+// ==================================================
+
+
+// === ENTREES MOTEUR M1 ===
+
+let btnMarche_M1 : INPUT @ "I0.0"; /** Bouton de marche du moteur M1 */
+let btnStopp_M1  : INPUT @ "I0.1"; /** Bouton d'arret du moteur M1 */
+let def_KM_M1    : INPUT @ "I0.2"; /** Defaut du contacteur KM_M1 */
+
+
+// === ENTREES MOTEUR M2 ===
+
+let btnMarche_M2 : INPUT @ "I0.3"; /** Bouton de marche du moteur M2 */
+let btnStopp_M2  : INPUT @ "I0.4"; /** Bouton d'arret du moteur M2 */
+let def_KM_M2    : INPUT @ "I0.5"; /** Defaut du contacteur KM_M2 */
+
+
+// === COMMANDE GENERALE ===
+
+let btnStart_all : INPUT @ "I0.6"; /** Bouton de demarrage simultane des deux moteurs */
+
+
+// === SORTIES ===
+
+let KM_M1 : OUTPUT @ "Q0.0"; /** Commande du contacteur moteur M1 */
+let KM_M2 : OUTPUT @ "Q0.1"; /** Commande du contacteur moteur M2 */
+
+
+// ==================================================
+// PROGRAMME PRINCIPAL
+// ==================================================
+
+func bm__main() {
+
+    /** === DEMARRAGE GENERAL ===*/
+
+    btnStart_all ---> {
+        SET KM_M1;
+        SET KM_M2;
+    }
+
+    /**  === COMMANDE MOTEUR M1 === */
+    btnMarche_M1 ---> SET KM_M1;
+    btnStopp_M1  ---> RESET KM_M1;
+    def_KM_M1    ---> RESET KM_M1;
+
+    
+    /** === COMMANDE MOTEUR M2 === */  
+    btnMarche_M2 ---> SET KM_M2;
+    btnStopp_M2  ---> RESET KM_M2;
+    def_KM_M2    ---> RESET KM_M2;
+
+}

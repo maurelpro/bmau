@@ -1,0 +1,19 @@
+# Configuration bmau — exemple EventBlocks_simpleV0.
+# Les résultats sont écrits dans Examples/EventBlocks_simpleV0/out/.
+
+[target]
+targetName = "siemens_s7"
+targetModel = "S7-1500"
+
+[output]
+dir = "out"
+
+[options]
+verbose = false
+dev = false
+log = false
+
+[ide]
+name = "STEP7"
+sdf = true
+table_file = "symbols.sdf"

@@ -1,0 +1,46 @@
+// EventBlocks_simpleV0 - commande de deux moteurs, protections thermiques et mode auto couple
+
+#include "vars.bm"
+
+func bm__main() {
+
+    /** === DEMARRAGE MOTEUR M1 ===*/
+    btn_M1 ---> {
+        SET motor_M1;
+    }
+
+    /** === ARRET MOTEUR M1 ===*/
+    stop_M1 ---> {
+        RESET motor_M1;
+    }
+
+    /** === DEFAUT THERMIQUE M1 ===*/
+    therm_M1 ---> {
+        RESET motor_M1;
+        alarme = true;
+    }
+
+    /** === DEMARRAGE MOTEUR M2 ===*/
+    btn_M2 ---> {
+        SET motor_M2;
+    }
+
+    /** === DEFAUT THERMIQUE M2 ===*/
+    therm_M2 ---> {
+        RESET motor_M2;
+        alarme = true;
+    }
+
+    /** === MODE AUTO : M2 SUIT M1 ===*/
+    mode_auto ---> {
+        btn_M1 ---> {
+            SET motor_M2;
+        }
+        stop_M1 ---> {
+            RESET motor_M2;
+        }
+    }
+
+    /** === RECOPIE DEFAUT M2 ===*/
+    therm_M2 ---> ASSIGN voyant;
+}

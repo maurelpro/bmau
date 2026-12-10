@@ -1,0 +1,20 @@
+// === ALIAS DES ENTREES ===
+alias adr_BtnPiece   = "I0.0"
+alias adr_BtnRetrait = "I0.1"
+alias adr_BtnCharge  = "I0.2"
+alias adr_BtnRaz     = "I0.3"
+
+// === ALIAS DES SORTIES ===
+alias adr_Voyant = "Q0.0"
+
+// === ENTREES ===
+let btn_piece   : INPUT @ adr_BtnPiece
+let btn_retrait : INPUT @ adr_BtnRetrait
+let btn_charge  : INPUT @ adr_BtnCharge
+let btn_raz     : INPUT @ adr_BtnRaz
+
+// === SORTIE ===
+let voyant : OUTPUT @ adr_Voyant
+
+// === COMPTEUR GLOBAL ===
+let nbr_counter : COUNTER @ "C0"

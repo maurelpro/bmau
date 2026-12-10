@@ -1,0 +1,22 @@
+// EventFunc_simpleV0 - bm__main + fonction d'interruption @func
+// Une fonction @func porte une condition d'entr?e entre parenth?ses.
+
+#include "vars.bm"
+
+func bm__main() {
+
+    /** === DEMARRAGE MOTEUR ===*/
+    btn_marche ---> SET motor;
+
+    /** === ARRET MOTEUR ===*/
+    btn_arret ---> RESET motor;
+
+    /** === ACQUITTEMENT DEFAUT ===*/
+    btn_urgence ---> RESET defaut;
+}
+
+/** === INTERRUPTION : ARRET D'URGENCE ===*/
+@func arret_urgence(btn_urgence) {
+    motor = false;
+    defaut = true;
+}

@@ -1,0 +1,96 @@
+// === ALIAS DES ENTREES ===
+
+alias adress_BtnM1 = "I0.0"
+alias adress_StopM1 = "I0.1"
+
+alias adress_BtnM2 = "I0.2"
+alias adress_StopM2 = "I0.3"
+
+alias adress_BtnM3 = "I0.4"
+alias adress_StopM3 = "I0.5"
+
+alias adress_ThermM1 = "I1.0"
+alias adress_ThermM2 = "I1.1"
+
+alias adress_A = "I1.2"
+alias adress_B = "I1.3"
+
+alias adress_SelectMan = "I1.4"
+alias adress_SelectAuto = "I1.5"
+
+alias adress_BtnMarche = "I1.6"
+alias adress_BtnStop = "I1.7"
+
+alias adress_DefKM1 = "I2.0"
+alias adress_DefKM2 = "I2.1"
+alias adress_DefKM3 = "I2.2"
+
+
+// === ALIAS DES SORTIES ===
+
+alias adress_MotorM1 = "Q0.0"
+alias adress_MotorM2 = "Q0.1"
+alias adress_MotorM3 = "Q0.2"
+
+alias adress_MotorX = "Q0.3"
+alias adress_MotorY = "Q0.4"
+alias adress_MotorZ = "Q0.5"
+
+alias adress_KM1 = "Q0.6"
+alias adress_KM2 = "Q0.7"
+alias adress_KM3 = "Q1.0"
+
+
+// === ALIAS DES MEMOIRES ===
+
+alias adress_SwitchKM1KM2 = "M10.0"
+alias adress_SwitchKM2KM3 = "M10.1"
+
+
+// === INPUTS ===
+
+let btn_M1 : INPUT @ adress_BtnM1
+let stop_M1 : INPUT @ adress_StopM1
+
+let btn_M2 : INPUT @ adress_BtnM2
+let stop_M2 : INPUT @ adress_StopM2
+
+let btn_M3 : INPUT @ adress_BtnM3
+let stop_M3 : INPUT @ adress_StopM3
+
+let therm_M1 : INPUT @ adress_ThermM1
+let therm_M2 : INPUT @ adress_ThermM2
+
+let a : INPUT @ adress_A
+let b : INPUT @ adress_B
+
+let select_man : INPUT @ adress_SelectMan
+let select_auto : INPUT @ adress_SelectAuto
+
+let btn_marche : INPUT @ adress_BtnMarche
+let btn_stop : INPUT @ adress_BtnStop
+
+let def_KM1 : INPUT @ adress_DefKM1
+let def_KM2 : INPUT @ adress_DefKM2
+let def_KM3 : INPUT @ adress_DefKM3
+
+
+// === OUTPUTS ===
+
+let motor_M1 : OUTPUT @ adress_MotorM1
+let motor_M2 : OUTPUT @ adress_MotorM2
+let motor_M3 : OUTPUT @ adress_MotorM3
+
+let motor_X : OUTPUT @ adress_MotorX
+let motor_Y : OUTPUT @ adress_MotorY
+let motor_Z : OUTPUT @ adress_MotorZ
+
+let KM1 : OUTPUT @ adress_KM1
+let KM2 : OUTPUT @ adress_KM2
+let KM3 : OUTPUT @ adress_KM3
+
+
+// === MEMORY BITS ===
+
+let switch_KM1_KM2 : bool @ adress_SwitchKM1KM2
+let switch_KM2_KM3 : bool @ adress_SwitchKM2KM3

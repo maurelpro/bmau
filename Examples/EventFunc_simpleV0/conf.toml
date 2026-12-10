@@ -1,0 +1,19 @@
+# Configuration bmau — exemple EventFunc_simpleV0.
+# Les résultats sont écrits dans Examples/EventFunc_simpleV0/out/.
+
+[target]
+targetName = "siemens_s7"
+targetModel = "S7-1500"
+
+[output]
+dir = "out"
+
+[options]
+verbose = false
+dev = false
+log = false
+
+[types]
+int = "int16_t"
+float = "float_32"
+timer = "INT_MS"

@@ -1,0 +1,82 @@
+
+// Ctrl_simpleV1 - all basic tests 
+
+#include "vars.bm"
+
+
+// === MAIN FUNCTION ===
+
+func bm__main() {
+
+    // === Syntax 1 : SET / RESET ===
+
+    /** === SET motor_M1 WHEN btn_M1 === */
+    btn_M1  ---> SET motor_M1;
+
+    /** === RESET motor_M1 WHEN stop_M1 === */
+    stop_M1 ---> RESET motor_M1;
+
+    // === Syntax 2 : true / false ===
+
+    /** === SET motor_M2 WHEN btn_M2 === */
+    btn_M2  ---> motor_M2 = true;
+
+    /** === RESET motor_M2 WHEN stop_M2 === */
+    stop_M2 ---> motor_M2 = false;
+
+    // === Syntax 3 : 1 / 0 ===
+
+    /** === SET motor_M3 WHEN btn_M3 === */
+    btn_M3  ---> motor_M3 = 1;
+
+    /** === RESET motor_M3 WHEN stop_M3 === */
+    stop_M3 ---> motor_M3 = 0;
+
+    // === Expressions ===
+
+    /** === motor_M1 = therm_M1 === */
+    motor_M1 = therm_M1;
+
+    /** === motor_M1 = !therm_M1 === */
+    motor_M1 = !therm_M1;
+
+    /** === motor_M1 = therm_M1 || therm_M2 === */
+    motor_M1 = therm_M1 || therm_M2;
+
+    /** === motor_M1 = !therm_M1 || therm_M2 === */
+    motor_M1 = !therm_M1 || therm_M2;
+
+    /** === motor_M2 = therm_M1 && therm_M2 === */
+    motor_M2 = therm_M1 && therm_M2;
+
+    /** === motor_M2 = therm_M1 & therm_M2 === */
+    motor_M2 = therm_M1 & therm_M2;
+
+    // === XOR / XNOR ===
+
+    /** === motor_X = a ^ b === */
+    motor_X = a ^ b;
+
+    /** === motor_Y = !(a ^ b) === */
+    motor_Y = !(a ^ b);
+
+    // === cond ---> target (implicit ASSIGN) ===
+
+    /** === btn_M1 ---> motor_Z === */
+    btn_M1 ---> motor_Z;
+
+    /** === a ---> ASSIGN switch_KM1_KM2 === */
+    a ---> ASSIGN switch_KM1_KM2;
+
+    /** === b ---> ASSIGN switch_KM2_KM3 === */
+    b ---> ASSIGN switch_KM2_KM3;
+
+    /** === KM1 equation === */
+    KM1 = (select_man & ((btn_marche & !btn_stop) | KM1)) | (select_auto & !def_KM1 & !KM2 & !def_KM3);
+
+    /** === KM2 equation === */
+    KM2 = (select_man & ((btn_marche & !btn_stop) | KM2)) | (select_auto & KM1 & switch_KM1_KM2 & !def_KM2 & !def_KM3);
+
+    /** === KM3 equation === */
+    KM3 = (select_man & ((btn_marche & !btn_stop) | KM3)) | (select_auto & KM2 & switch_KM2_KM3 & !def_KM3);
+}

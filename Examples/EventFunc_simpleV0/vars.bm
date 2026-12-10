@@ -1,0 +1,17 @@
+// === ALIAS DES ENTREES ===
+alias adr_BtnMarche = "I0.0"
+alias adr_BtnArret  = "I0.1"
+alias adr_BtnUrgence = "I0.2"
+
+// === ALIAS DES SORTIES ===
+alias adr_Motor  = "Q0.0"
+alias adr_Defaut = "Q0.1"
+
+// === ENTREES ===
+let btn_marche  : INPUT @ adr_BtnMarche
+let btn_arret   : INPUT @ adr_BtnArret
+let btn_urgence : INPUT @ adr_BtnUrgence
+
+// === SORTIES ===
+let motor  : OUTPUT @ adr_Motor
+let defaut : OUTPUT @ adr_Defaut

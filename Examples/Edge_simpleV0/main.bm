@@ -1,0 +1,16 @@
+// Edge_simpleV0 - fronts montant et descendant en condition
+
+#include "vars.bm"
+
+func bm__main() {
+
+    /** === FALLING EDGE btn_1 -> L1 = 0 ===*/
+    FALLING_EDGE btn_1 ---> {
+        L1 = 0;
+    }
+
+    /** === RISING EDGE btn_2 -> L2 = 0 ===*/
+    RISING_EDGE btn_2 ---> {
+        L2 = 0;
+    }
+}
