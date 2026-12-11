@@ -74,23 +74,30 @@ Le backend est responsable du format final attendu par l'outil de l'automate (pa
 
 ## Installation
 
-### Windows (cmd)
-
-```cmd
-curl -fsSL https://github.com/maurelpro/bmau/releases/latest/download/install.cmd -o "%TEMP%\install_bmau.cmd" && "%TEMP%\install_bmau.cmd" && del "%TEMP%\install_bmau.cmd"
-```
+bmau est distribué comme exécutable autonome via les releases GitHub :
+**https://github.com/maurelpro/bmau/releases**
 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://github.com/maurelpro/bmau/releases/latest/download/install.ps1 | iex
+irm https://raw.githubusercontent.com/maurelpro/bmau/main/install/install.ps1 | iex
+```
+
+### Windows (cmd)
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/maurelpro/bmau/main/install/install.ps1 | iex"
 ```
 
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://github.com/maurelpro/bmau/releases/latest/download/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/maurelpro/bmau/main/install/install.sh | bash
 ```
+
+> Les installateurs téléchargent la dernière release publiée. Si aucune
+> release n'est disponible, consultez la page des releases ci-dessus ou
+> l'installation locale décrite dans `install/README.md`.
 
 Vérification :
 
@@ -113,14 +120,14 @@ bmau --install-backend ./mon_backend.zip
 # Donner un nom au backend installé
 bmau --install-backend ./mon_backend.zip --backend-name siemens_s7
 
-# Installer les backends par défaut déclarés (si disponibles)
+# Installer les backends par défaut déclarés (si un annuaire les référence)
 bmau --install-default-backends
 ```
 
 Pour tester un backend sans l'installer (dossier contenant `plc_backend.py`) :
 
 ```bash
-bmau --pathBackend=D:\backends\siemens_s7 main.bm
+bmau --pathBackend=./mon_backend main.bm
 ```
 
 ## Utilisation
@@ -128,7 +135,7 @@ bmau --pathBackend=D:\backends\siemens_s7 main.bm
 Compiler un projet :
 
 ```bash
-bmau --pathBackend=D:\bmau_Backend\siemens_s7 main.bm
+bmau --pathBackend=./mon_backend main.bm
 ```
 
 Commandes utiles :
@@ -140,8 +147,8 @@ bmau --gen-conf
 bmau --check-update
 bmau --update
 bmau --uninstall
-bmau --install-backend ./backend.zip
-bmau --pathBackend=D:\backends\siemens_s7 main.bm
+bmau --install-backend ./mon_backend.zip
+bmau --pathBackend=./mon_backend main.bm
 ```
 
 `--uninstall` désinstalle le binaire installé et nettoie le PATH utilisateur.
@@ -152,14 +159,15 @@ bmau --pathBackend=D:\backends\siemens_s7 main.bm
 
 ```toml
 [target]
-name = "siemens_s7"
-model = "S7-1500"
+targetName = "siemens_s7"
+targetModel = "S7-1500"
 
 [output]
-dir = "out"
+dir = "build/out"
 
 [options]
 verbose = false
+dev = false
 ```
 
 Générer un modèle complet :
@@ -180,4 +188,4 @@ bmau --gen-conf
 
 ## Licence
 
-MPL-2.0. Voir `LICENSE`.
+MPL-2.0. Texte officiel : **https://www.mozilla.org/en-US/MPL/2.0/**

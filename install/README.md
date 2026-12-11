@@ -1,31 +1,25 @@
 # Installation de bmau
 
-Dépôt GitHub : **https://github.com/maurelpro/bmau**
+Dépôt GitHub : **https://github.com/maurelpro/bmau** (branche `main`)
 
-**Aucun `pip`, aucun Python requis pour installer.** Les scripts copient un
-exécutable déjà présent dans le dépôt, ou téléchargent la release GitHub
-correspondante à votre système. (`pip` ne sert qu'au développeur qui
-recompile l'exécutable depuis les sources : `packaging/build.ps1` /
-`packaging/build.sh`.)
+bmau est distribué sous forme d'un exécutable autonome. Aucun environnement
+de développement n'est nécessaire pour utiliser une version publiée.
 
-> État du dépôt : le dossier local est préparé pour GitHub (`main`, remote
-> `origin` = `https://github.com/maurelpro/bmau.git`). Tant que le dépôt
-> n'a pas été créé/poussé sur GitHub et qu'aucune release n'y est attachée,
-> le mode *online* ne peut rien télécharger : utilisez le mode *local*
-> ci-dessous (exécutable présent dans `release/<plateforme>/`), qui ne
-> dépend pas de GitHub.
+> Les commandes « en ligne » téléchargent le binaire depuis la dernière
+> release GitHub. Si aucune release n'est encore publiée, consultez la page
+> **https://github.com/maurelpro/bmau/releases** ou utilisez l'installation
+> locale décrite plus bas.
 
 ## Dossiers spéciaux
 
 | Dossier | Rôle |
 | --- | --- |
 | `install/` | Scripts de configuration / installation (`install.cmd`, `install.ps1`, `install.sh`, désinstalleurs) |
-| `release/windows/`, `release/linux/`, `release/macos/` | Exécutables et archives par plateforme |
-| `packaging/` | Configuration de compilation PyInstaller (développeur uniquement) |
+| `Examples/` | Exemples de programmes `.bm` |
+| `packaging/` | Outils de construction de l'exécutable (développeur) |
 
 Les dossiers générés (`build/`, `dist/`, `Examples/*/out/`, `__pycache__/`)
-ne font pas partie du dépôt : ils sont ignorés par Git et supprimés après
-chaque construction.
+ne font pas partie du dépôt : ils sont ignorés par Git.
 
 ## Installation en ligne (une commande)
 
@@ -51,24 +45,21 @@ par `install\install.cmd` ci-dessous, qui rafraîchit la session courante.
 curl -fsSL https://raw.githubusercontent.com/maurelpro/bmau/main/install/install.sh | bash
 ```
 
-### Depuis les assets de la release
+## Depuis une release
 
-Les scripts sont aussi attachés à chaque release GitHub :
+Page des releases : **https://github.com/maurelpro/bmau/releases**
 
-```powershell
-# Windows
-irm https://github.com/maurelpro/bmau/releases/latest/download/install.ps1 | iex
-```
-
-```bash
-# Linux / macOS
-curl -fsSL https://github.com/maurelpro/bmau/releases/latest/download/install.sh | bash
-```
+Chaque release publiée par le workflow contient les archives par plateforme
+(`bmau-windows-x64.zip`, `bmau-linux-x86_64.tar.gz`,
+`bmau-macos-x86_64.tar.gz`, `bmau-macos-arm64.tar.gz`) ainsi que les
+scripts d'installation (`install.cmd`, `install.ps1`, `install.sh`).
+Téléchargez l'archive correspondant à votre système, décompressez-la, puis
+lancez le script d'installation.
 
 ## Installation locale (dépôt téléchargé)
 
 Téléchargez le dépôt complet (ZIP GitHub ou `git clone`), dézippez-le, puis
-lancez l'installateur **depuis le dossier dézippé**. Aucun `pip` :
+lancez l'installateur **depuis le dossier dézippé** :
 
 ### Windows
 
@@ -132,15 +123,14 @@ interdit ce repli et échoue avec un message explicite.
    - Windows : PATH utilisateur par défaut, sans admin
    - Linux/macOS : bloc `# >>> bmau >>>` dans `.profile` et dans le rc du
      shell (`.bashrc`, `.zshrc`, `.bash_profile` sur macOS)
-5. Vérifie `bmau --version`, `bmau --help` et compile un exemple pour
-   produire un `program.awl`.
+5. Vérifie `bmau --version` et `bmau --help`.
 
 ## Options utiles
 
 ### Windows
 
 ```powershell
-# Voir ce qui serait fait, sans rien installer (aucun pip, aucun reseau si local)
+# Voir ce qui serait fait, sans rien installer (aucun téléchargement si local)
 .\install\install.cmd -DryRun
 
 # Installation machine (UAC : ouvre une fenetre elevee, cas explicite)
@@ -184,22 +174,30 @@ bmau --update         # télécharge l'archive de la plateforme, vérifie son SH
 - En mode source (lancement depuis le dépôt), la commande indique de
   re-télécharger le dépôt plutôt que de se remplacer elle-même.
 
-## Backends par défaut
+## Backends
 
-L'annuaire (`Backend/res_Backend.json`) déclare le lien GitHub des backends
-par défaut (champ `source` de chaque entrée) :
+bmau ne contient pas de backend : il analyse le programme `.bm` et délègue
+la génération du code final à un backend installé séparément.
 
-- **siemens_s7** — https://github.com/maurelpro/bmau_Backend
+```bash
+# Installer depuis un dossier
+bmau --install-backend ./mon_backend
 
-À la fin d'une installation interactive, l'installateur vous demande si vous
-voulez les installer maintenant. Si vous répondez non, la commande suivante
-les installera à tout moment :
+# Installer depuis une archive ZIP
+bmau --install-backend ./mon_backend.zip --backend-name siemens_s7
+
+# Tester un backend sans l'installer
+bmau --pathBackend=./mon_backend main.bm
+```
+
+`--force` réinstalle par-dessus un backend déjà présent.
+
+Si un annuaire de backends par défaut est configuré, la commande suivante
+installe ceux qu'il déclare :
 
 ```bash
 bmau --install-default-backends
 ```
-
-(--force réinstalle par-dessus un backend déjà présent.)
 
 ## Désinstallation
 
@@ -223,8 +221,9 @@ bmau --init
 bmau mon_projet.bm
 ```
 
-La configuration par défaut embarquée cible Siemens S7. `bmau --init` écrit
-un `conf.toml` dans le dossier courant.
+La configuration par défaut cible `siemens_s7` ; le backend correspondant
+doit être installé séparément. `bmau --init` écrit un `conf.toml` dans le
+dossier courant.
 
 ## Sécurité
 
@@ -246,12 +245,11 @@ un `conf.toml` dans le dossier courant.
 | macOS Intel | `bmau-macos-x86_64.tar.gz` | macOS uniquement (CI) |
 | macOS Apple Silicon | `bmau-macos-arm64.tar.gz` | macOS uniquement (CI) |
 
-PyInstaller ne cross-compile pas : un exécutable Linux/macOS ne peut pas
-être produit depuis Windows. Le workflow GitHub
-(`.github/workflows/release.yml`) construit les quatre archives sur les
-runners adaptés à chaque tag `v*`. Les dossiers `release/linux/` et
-`release/macos/` contiennent donc uniquement un `.gitkeep` tant qu'aucune
-construction locale (sur cet OS) ou release CI n'y a déposé de binaire.
+Un exécutable Linux/macOS ne peut pas être produit depuis Windows. Le
+workflow GitHub (`.github/workflows/release.yml`) construit les quatre
+archives sur les runners adaptés à chaque tag `v*`. Les dossiers
+`release/linux/` et `release/macos/` ne contiennent un binaire qu'après une
+construction locale sur cet OS ou une release CI.
 
 Windows ARM64 exécute le binaire x64 via émulation. Linux ARM64 n'est pas
 encore publié.
